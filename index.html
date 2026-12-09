@@ -376,8 +376,20 @@ function hit(s,t){const b=cur,i=s%16,bar=Math.floor(s/16)%4,spb=60/b.bpm/4;
   const p=b.bp[i],r=b.bass[bar]; if(p!=='.')tone(t,p==='5'?r+7:p==='o'?r+12:r,'sawtooth',.3,spb*2.2,420);
   if(i===0)b.ch[bar].forEach(n=>tone(t,n,'triangle',.05,spb*15,1600));}
 function tick(){const spb=60/cur.bpm/4;while(nextT<ctx.currentTime+.12){hit(step,nextT);nextT+=spb*(step%2===0?1+cur.sw:1-cur.sw);step++}}
-async function startBeat(){await ensure();stopBeat();step=0;nextT=ctx.currentTime+.06;startT=nextT;playing=true;timer=setInterval(tick,25);tick();ui()}
-function stopBeat(){playing=false;clearInterval(timer);timer=null;ui()}
+/* real beat files: decoded once, looped through the same mixer so the booth and meters work */
+const bufs={};let srcNode=null,loading=false;
+async function loadBuf(b){if(bufs[b.id])return bufs[b.id];
+  loading=true;ui();
+  try{const r=await fetch(b.src);if(!r.ok)throw new Error(r.status);bufs[b.id]=await ctx.decodeAudioData(await r.arrayBuffer())}
+  finally{loading=false}
+  return bufs[b.id]}
+async function startBeat(){await ensure();stopBeat();
+  if(cur.src){const want=cur;let buf;try{buf=await loadBuf(cur)}catch(e){micMsg('This beat could not load. Check your connection and try again.');ui();return}
+    if(cur!==want)return;
+    srcNode=ctx.createBufferSource();srcNode.buffer=buf;srcNode.loop=true;srcNode.connect(master);
+    startT=ctx.currentTime+.05;srcNode.start(startT);playing=true;ui();return}
+  step=0;nextT=ctx.currentTime+.06;startT=nextT;playing=true;timer=setInterval(tick,25);tick();ui()}
+function stopBeat(){playing=false;clearInterval(timer);timer=null;if(srcNode){try{srcNode.stop()}catch(e){}srcNode.disconnect();srcNode=null}ui()}
 
 /* ---------- visuals ---------- */
 const eq=$('eq');eq.innerHTML='<i></i>'.repeat(28);const bars=[...eq.children];
@@ -385,7 +397,7 @@ const fbuf=new Uint8Array(32),tbuf=new Uint8Array(1024);
 function frame(){
   if(playing&&an){an.getByteFrequencyData(fbuf);bars.forEach((el,i)=>el.style.height=Math.max(6,fbuf[i%28+2]/255*100)+'%');
     const el=ctx.currentTime-startT;$('clock').textContent=Math.floor(el/60)+':'+String(Math.floor(el%60)).padStart(2,'0');
-    const loop=60/cur.bpm*16;$('prog').style.width=((el%loop)/loop*100)+'%';}
+    const loop=(cur.src&&bufs[cur.id])?bufs[cur.id].duration:60/cur.bpm*16;$('prog').style.width=((el%loop)/loop*100)+'%';}
   else bars.forEach(el=>el.style.height='6%');
   if(micAn){micAn.getByteTimeDomainData(tbuf);let m=0;for(const v of tbuf)m=Math.max(m,Math.abs(v-128));$('lvl').style.width=Math.min(100,m/90*100)+'%'}
   requestAnimationFrame(frame)}
@@ -396,7 +408,7 @@ function ui(){
   $('playI').innerHTML=on||playingTake?PAUSE:PLAY;$('barI').innerHTML=playing?PAUSE:PLAY;
   $('nowArt').style.background=$('barArt').style.background=art(cur);
   $('nowT').textContent=$('barT').textContent=cur.t;
-  $('nowM').textContent=$('barM').textContent=`${cur.bpm} BPM · ${cur.key} · ${cur.mood}`;
+  $('nowM').textContent=$('barM').textContent=`${loading?'Loading… · ':''}${cur.bpm} BPM · ${cur.key} · ${cur.mood}`;
   eq.classList.toggle('rec',recording);$('recB').classList.toggle('on',recording);
   $('recB').setAttribute('aria-label',recording?'Stop recording':'Record a take');
   renderList();
