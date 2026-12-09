@@ -40,6 +40,8 @@ nav a{color:var(--mute);text-decoration:none;padding:10px 12px;border-radius:8px
 nav a:hover{color:var(--ink);background:var(--panel)}
 #cartBtn{display:flex;align-items:center;gap:8px}
 #cartN{background:var(--orchid);color:#1a0d22;border-radius:99px;padding:0 8px;font-size:13px;font-weight:700}
+@media(max-width:700px){header .wrap{flex-wrap:nowrap;min-height:60px}nav{display:none}#cartBtn{margin-left:auto}.word{font-size:19px}}
+html{scroll-padding-top:76px}
 </style>
 <header><div class="wrap">
   <a class="logo" href="#top"><span class="mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M9 18V6l11-2v12" stroke="#fff" stroke-width="2" fill="none"/><circle cx="6.5" cy="18" r="2.8"/><circle cx="17.5" cy="16" r="2.8"/></svg></span>
@@ -159,7 +161,7 @@ textarea{width:100%;min-height:150px;resize:vertical;background:var(--bg);color:
 .badge.ex{border-color:var(--orchid);color:var(--orchid)}
 .badge.hm{border-color:rgba(74,222,128,.5);color:#86efac}
 .lic .badge{align-self:flex-start}
-@media(max-width:640px){.row{grid-template-columns:44px minmax(0,1fr) auto}.row .art{display:none}.row .try{grid-column:2/4}.price small{display:none}}
+@media(max-width:640px){.row{grid-template-columns:44px minmax(0,1fr) auto;row-gap:10px}.row .art{display:none}.row .info{grid-column:2/4}.row .try{grid-column:2}.row .price{grid-column:3}.price small{display:none}}
 </style>
 <section id="crate"><div class="wrap">
   <div class="head"><div><h2>The crate</h2><p class="note" style="margin:6px 0 0">All beats produced by MDOTS. These are sample beats and sample prices for the preview.</p></div>
@@ -318,7 +320,7 @@ function renderList(){
   $('list').innerHTML=BEATS.filter(b=>filter==='All'||b.mood===filter||(filter==='Exclusive only'&&b.ex)).map(b=>{const isCur=b===cur&&playing;
     return `<div class="row${b===cur?' cur':''}"><button class="pb" data-play="${b.id}" aria-label="${isCur?'Pause':'Play'} ${esc(b.t)}"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">${isCur?PAUSE:PLAY}</svg></button>
     <div class="art" style="background:${art(b)}"></div>
-    <div><div class="t">${esc(b.t)}</div><div class="tags"><span>${b.bpm} BPM</span><span>· ${esc(b.key)}</span><span>· ${esc(b.mood)}</span><span class="badge${b.ex?' ex':''}">${b.ex?'Exclusive only · never leased':'Lease'}</span><span class="badge hm">Human-made</span></div></div>
+    <div class="info"><div class="t">${esc(b.t)}</div><div class="tags"><span>${b.bpm} BPM</span><span>· ${esc(b.key)}</span><span>· ${esc(b.mood)}</span><span class="badge${b.ex?' ex':''}">${b.ex?'Exclusive only · never leased':'Lease'}</span><span class="badge hm">Human-made</span></div></div>
     <button class="btn try" data-try="${b.id}">Sing on it</button>
     <button class="btn pri price" data-buy="${b.id}">${b.ex?'<small>Exclusive </small>'+money(LIC[3].p):'<small>From </small>'+money(LIC[0].p)}</button></div>`}).join('')}
 $('list').onclick=e=>{const p=e.target.closest('[data-play]'),t=e.target.closest('[data-try]'),b=e.target.closest('[data-buy]');
