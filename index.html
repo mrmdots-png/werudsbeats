@@ -4,6 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WERUDS Beats</title>
+<meta name="description" content="Human-made beats by MDOTS. Sing on any beat from your iPhone before you buy, under the No-Surprises License: lease beats are never sold exclusive, and we never claim your song.">
+<link rel="canonical" href="https://werudsbeats.com/">
+<meta name="theme-color" content="#130b19">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://werudsbeats.com/">
+<meta property="og:title" content="WERUDS Beats · Real beats. No surprises.">
+<meta property="og:description" content="Human-made beats by MDOTS. Sing on it before you buy it.">
+<meta property="og:image" content="https://werudsbeats.com/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik+Bubbles&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -263,7 +273,7 @@ details p{color:var(--mute);margin:0 0 14px}
     <li><span class="n">3</span><div><b>Lease a beat</b><span>MP3, WAV or trackout, under the No-Surprises License</span></div><span class="pr">From $29.99</span></li>
     <li><span class="n">4</span><div><b>Bundle</b><span>Buy 2 leases, get the 3rd free</span></div><span class="pr">3 for 2</span></li>
     <li><span class="n">5</span><div><b>Exclusive</b><span>A never-leased beat that's only yours</span></div><span class="pr">$499</span></li>
-    <li><span class="n">6</span><div><b>Custom beat with MJ</b><span>Built around your song, your voice, your sound</span></div><span class="pr">Ask MJ</span></li>
+    <li><span class="n">6</span><div><b>Custom beat with MJ</b><span>Built around your song, your voice, your sound</span></div><button class="btn pri pr" data-custom style="min-height:40px">Ask MJ</button></li>
     <li><span class="n">7</span><div><b>WERUDS collective</b><span>Invite-only home for artists who keep showing up</span></div><span class="pr">By invite</span></li>
   </ol>
 </div></section>
@@ -275,7 +285,8 @@ details p{color:var(--mute);margin:0 0 14px}
   <details><summary>Can someone buy my beat exclusive after I lease it?</summary><p>No. Lease beats are never sold exclusive. Exclusive beats are a separate set that were never leased.</p></details>
   <details><summary>Are these beats made with AI?</summary><p>No. Every beat is made by MDOTS from scratch, and your license says so in writing.</p></details>
   <details><summary>What's the tag?</summary><p>Free downloads have a short voice tag so they can't be released as-is. When you buy a license you get the clean, untagged file.</p></details>
-  <details><summary>Can you change a beat for me?</summary><p>Ask MJ. Small tweaks and custom beats are what a real producer is for.</p></details>
+  <details><summary>Can you change a beat for me?</summary><p>Ask MJ. Small tweaks and custom beats are what a real producer is for. <a href="#custom" data-custom style="color:var(--orchid)">Request a custom beat</a>.</p></details>
+  <p class="note" style="margin-top:14px">Full terms: <a href="license.html" style="color:var(--orchid)">read the No-Surprises License</a>.</p>
 </div></section>
 
 <style>
@@ -294,8 +305,9 @@ footer a{color:var(--mute)}
 .opt input{width:20px;height:20px;accent-color:var(--orchid)}
 .opt span{flex:1}
 .ci{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.fld{width:100%;min-height:46px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:10px 12px;font:16px inherit}
 </style>
-<footer><div class="wrap">WERUDS BEATS · by Blueprint Palace · <a href="https://weruds.com">weruds.com</a><br>About · Custom beat requests · License terms · Privacy</div></footer>
+<footer><div class="wrap">WERUDS BEATS · by Blueprint Palace · <a href="https://weruds.com">weruds.com</a><br><a href="#story">About</a> · <a href="#custom" data-custom>Custom beat requests</a> · <a href="license.html">License terms</a> · <a href="privacy.html">Privacy</a></div></footer>
 
 <div class="bar"><div class="prog"><b id="prog"></b></div><div class="wrap">
   <div class="art" id="barArt"></div><div class="info"><div class="t" id="barT"></div><div class="note" id="barM"></div></div>
@@ -306,6 +318,19 @@ footer a{color:var(--mute)}
   <h3 id="lsT" style="font-size:22px"></h3><p class="note" style="margin:4px 0 8px">Choose a license</p>
   <div id="lsOpts"></div>
   <div style="display:flex;gap:10px;margin-top:16px"><button class="btn" data-close>Cancel</button><button class="btn pri" id="lsAdd" style="flex:1">Add to cart</button></div>
+</div></div>
+
+<div class="sheet" id="customSheet" role="dialog" aria-modal="true" aria-labelledby="cuT"><div class="card">
+  <h3 id="cuT" style="font-size:22px">Request a custom beat</h3><p class="note" style="margin:4px 0 12px">Tell MJ what you hear. He'll reply with ideas and a price.</p>
+  <form id="customForm" novalidate style="display:grid;gap:10px">
+    <input class="fld" id="cName" placeholder="Your artist name" aria-label="Artist name">
+    <input class="fld" id="cEmail" type="email" placeholder="Email" aria-label="Email" autocomplete="email">
+    <input class="fld" id="cRef" placeholder="Sounds like (a song or one of our beats)" aria-label="Reference song or beat">
+    <select class="fld" id="cUse" aria-label="What it's for"><option>Single for streaming</option><option>Music video or YouTube</option><option>Live show or church event</option><option>Something else</option></select>
+    <textarea class="fld" id="cMsg" placeholder="Tempo, mood, instruments, anything" aria-label="Details" style="min-height:110px"></textarea>
+    <div style="display:flex;gap:10px"><button type="button" class="btn" data-close>Cancel</button><button class="btn pri" style="flex:1">Send to MJ</button></div>
+    <p class="note" id="cuMsg" role="status"></p>
+  </form>
 </div></div>
 
 <div class="sheet" id="cartSheet" role="dialog" aria-modal="true" aria-labelledby="csT"><div class="card">
@@ -471,6 +496,13 @@ $('cartList').onchange=e=>{if(e.target.id==='wavBump'){wavBump=e.target.checked;
 $('coBtn').onclick=()=>{$('coMsg').textContent=cart.length?'Checkout is a preview here. On the live site this goes to secure payment and the files are delivered by email.':'Add a beat first.'};
 document.querySelectorAll('.sheet').forEach(s=>s.addEventListener('click',e=>{if(e.target===s||e.target.closest('[data-close]'))s.classList.remove('open')}));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.sheet.open').forEach(s=>s.classList.remove('open'))});
+
+/* ---------- custom beat request ---------- */
+document.addEventListener('click',e=>{const c=e.target.closest('[data-custom]');if(c){e.preventDefault();$('customSheet').classList.add('open');$('cName').focus()}});
+$('customForm').addEventListener('submit',e=>{e.preventDefault();const m=$('cuMsg');
+  if(!$('cName').value.trim()||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($('cEmail').value.trim())){m.textContent='Add your name and a valid email so MJ can reply.';return}
+  m.textContent='Got it. Requests go to MJ once the email tool is connected; nothing was sent yet.';e.target.reset()});
+if(location.hash==='#custom')$('customSheet').classList.add('open');
 
 /* ---------- free beat form ---------- */
 $('freeForm').addEventListener('submit',e=>{e.preventDefault();const em=$('fEmail').value.trim(),ph=$('fPhone').value.trim(),m=$('freeMsg');
