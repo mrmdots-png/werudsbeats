@@ -46,7 +46,7 @@ html{scroll-padding-top:76px}
 <header><div class="wrap">
   <a class="logo" href="#top"><span class="mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M9 18V6l11-2v12" stroke="#fff" stroke-width="2" fill="none"/><circle cx="6.5" cy="18" r="2.8"/><circle cx="17.5" cy="16" r="2.8"/></svg></span>
   <span><span class="word">WERUDS BEATS</span><span class="sub">Uniquely Different Style</span></span></a>
-  <nav><a href="#booth">Practice booth</a><a href="#promise">No-Surprises License</a><a href="#crate">Beats</a><a href="#licenses">Pricing</a></nav>
+  <nav><a href="#booth">Practice booth</a><a href="#promise">No-Surprises License</a><a href="#crate">Beats</a><a href="#licenses">Pricing</a><a href="#faq">FAQ</a></nav>
   <button class="btn" id="cartBtn" aria-label="Open cart">Cart <span id="cartN">0</span></button>
 </div></header>
 
@@ -142,6 +142,30 @@ textarea{width:100%;min-height:150px;resize:vertical;background:var(--bg);color:
 </div></div></section>
 
 <style>
+#free{padding:clamp(8px,2vw,24px) 0}
+.freebox{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:center;background:linear-gradient(120deg,var(--vio),var(--mag));border-radius:20px;padding:clamp(20px,3vw,32px);color:#fff}
+@media(max-width:760px){.freebox{grid-template-columns:minmax(0,1fr)}}
+.freebox h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:8px}
+.freebox p{margin:0;opacity:.92}
+.freebox form{display:grid;gap:10px}
+.freebox input[type=text],.freebox input[type=email],.freebox input[type=tel]{width:100%;min-height:48px;border-radius:12px;border:0;padding:0 14px;font:16px inherit;color:#1a0d22}
+.freebox label.ck{display:flex;gap:10px;align-items:flex-start;font-size:13px;opacity:.95}
+.freebox label.ck input{width:20px;height:20px;flex:none;margin-top:1px}
+.freebox .go{background:#130b19;color:#fff;border-radius:12px;font-weight:700;min-height:48px}
+#freeMsg{font-size:14px;min-height:1em}
+</style>
+<section id="free"><div class="wrap"><div class="freebox">
+  <div><h2>Get a free beat to write to</h2><p>Pick any lease beat and get a tagged copy free, so you can write and record at home before you spend a dollar. You'll also get first look at new drops and the Beat of the Week.</p></div>
+  <form id="freeForm" novalidate>
+    <input type="email" id="fEmail" placeholder="Email address" autocomplete="email" aria-label="Email address">
+    <input type="tel" id="fPhone" placeholder="Phone for text drops (optional)" autocomplete="tel" aria-label="Phone number, optional">
+    <label class="ck"><input type="checkbox" id="fSms"> Text me new drops and deals. Up to 2 texts a month. Reply STOP anytime.</label>
+    <button class="go" type="submit">Send my free beat</button>
+    <div id="freeMsg" role="status"></div>
+  </form>
+</div></div></section>
+
+<style>
 #crate{padding:clamp(24px,4vw,48px) 0}
 .head{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
 .head h2{font-size:clamp(28px,3.6vw,38px)}
@@ -157,6 +181,18 @@ textarea{width:100%;min-height:150px;resize:vertical;background:var(--bg);color:
 .tags{display:flex;gap:6px;flex-wrap:wrap;font-size:13px;color:var(--mute)}
 .tags span{white-space:nowrap}
 .price{white-space:nowrap;font-weight:600;text-align:right}
+.botw{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;background:var(--panel);border:1px solid var(--orchid);border-radius:16px;padding:16px;margin-bottom:16px}
+.botw .art{width:72px;height:72px;border-radius:14px}
+.botw .k{font-size:13px;font-weight:700;color:var(--orchid)}
+.botw h3{font-size:22px;margin:2px 0}
+.botw .cd{font-variant-numeric:tabular-nums;font-size:14px;color:var(--mute)}
+.botw .acts{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:640px){.botw{grid-template-columns:auto minmax(0,1fr)}.botw .acts{grid-column:1/3}.botw .art{width:56px;height:56px}}
+.finder{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:8px;margin-bottom:10px}
+@media(max-width:640px){.finder{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.finder #q{grid-column:1/3}}
+.finder input,.finder select{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:0 12px;font:16px inherit}
+.deal{margin:10px 0 14px;font-size:14px;color:var(--mute)}.deal b{color:var(--orchid)}
+.empty{color:var(--mute);padding:20px 12px}
 .badge{display:inline-block;white-space:nowrap;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;border:1px solid var(--line);color:var(--mute)}
 .badge.ex{border-color:var(--orchid);color:var(--orchid)}
 .badge.hm{border-color:rgba(74,222,128,.5);color:#86efac}
@@ -165,7 +201,15 @@ textarea{width:100%;min-height:150px;resize:vertical;background:var(--bg);color:
 </style>
 <section id="crate"><div class="wrap">
   <div class="head"><div><h2>The crate</h2><p class="note" style="margin:6px 0 0">All beats produced by MDOTS. These are sample beats and sample prices for the preview.</p></div>
-  <div class="filters" id="filters"></div></div>
+  </div>
+  <div class="botw" id="botw"></div>
+  <div class="finder">
+    <input type="search" id="q" placeholder="Search beats or moods" aria-label="Search beats">
+    <select id="tempo" aria-label="Tempo"><option value="">Any tempo</option><option value="slow">Slow (under 85 BPM)</option><option value="mid">Mid (85 to 110)</option><option value="fast">Fast (over 110)</option></select>
+    <select id="keySel" aria-label="Key"><option value="">Any key</option></select>
+  </div>
+  <div class="filters" id="filters"></div>
+  <p class="deal"><b>Bundle deal:</b> buy 2 leases, get the 3rd free. Applied in your cart automatically.</p>
   <div id="list"></div>
 </div></section>
 
@@ -181,6 +225,57 @@ textarea{width:100%;min-height:150px;resize:vertical;background:var(--bg);color:
   <h2 style="font-size:clamp(28px,3.6vw,38px)">Pricing</h2>
   <p class="note" style="margin:6px 0 0">Lease beats and exclusive-only beats are kept separate, so nobody gets surprised. Sample tiers and prices for the preview.</p>
   <div class="lic" id="lic"></div>
+</div></section>
+
+<style>
+.band2{padding:clamp(24px,4vw,48px) 0}
+.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px;align-items:center}
+@media(max-width:760px){.story{grid-template-columns:minmax(0,1fr)}}
+.story h2,.ladderH,.faqH{font-size:clamp(28px,3.6vw,38px);margin-bottom:10px}
+.story p{color:var(--mute);margin:0 0 12px;max-width:60ch}
+.story .sig{font-family:"Rubik Bubbles",sans-serif;font-size:26px;color:var(--orchid)}
+.wave{height:170px;border-radius:18px;background:linear-gradient(160deg,#2a1636,#170d1f);border:1px solid var(--line);display:flex;align-items:center;gap:5px;padding:0 20px}
+.wave i{flex:1;border-radius:3px;background:linear-gradient(to top,var(--vio),var(--orchid))}
+.ladder{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px}
+.ladder li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.ladder .n{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--panel2);color:var(--orchid)}
+.ladder li:last-child{border-color:var(--orchid)}
+.ladder b{display:block}.ladder span{color:var(--mute);font-size:14px}
+.ladder .pr{white-space:nowrap;font-weight:700;text-align:right}
+details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:4px 16px;margin-top:8px}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+details p{color:var(--mute);margin:0 0 14px}
+</style>
+<section class="band2" id="story"><div class="wrap story">
+  <div class="wave" aria-hidden="true" id="wave"></div>
+  <div><h2>Why I make every beat by hand</h2>
+    <p>I'm MJ, MDOTS, out of Milwaukee. Every beat in this store starts with me: the drums, the chords, the bass, the mix. No AI, no prompt, no shortcuts.</p>
+    <p>Platforms are pulling AI songs down, and artists are getting claimed on beats they paid for. I built WERUDS Beats so you can try the beat with your own voice, know exactly what your license means, and keep your song up.</p>
+    <div class="sig">MDOTS</div></div>
+</div></section>
+
+<section class="band2" id="ladder"><div class="wrap">
+  <h2 class="ladderH">Start free. Grow with me.</h2>
+  <p class="note" style="margin:0">Every step is optional. Sample prices for the preview.</p>
+  <ol class="ladder">
+    <li><span class="n">1</span><div><b>Free tagged beat</b><span>Write and record at home before you buy</span></div><span class="pr">Free</span></li>
+    <li><span class="n">2</span><div><b>Beat of the Week</b><span>One lease beat at a lower price, every week</span></div><span class="pr">$19.99</span></li>
+    <li><span class="n">3</span><div><b>Lease a beat</b><span>MP3, WAV or trackout, under the No-Surprises License</span></div><span class="pr">From $29.99</span></li>
+    <li><span class="n">4</span><div><b>Bundle</b><span>Buy 2 leases, get the 3rd free</span></div><span class="pr">3 for 2</span></li>
+    <li><span class="n">5</span><div><b>Exclusive</b><span>A never-leased beat that's only yours</span></div><span class="pr">$499</span></li>
+    <li><span class="n">6</span><div><b>Custom beat with MJ</b><span>Built around your song, your voice, your sound</span></div><span class="pr">Ask MJ</span></li>
+    <li><span class="n">7</span><div><b>WERUDS collective</b><span>Invite-only home for artists who keep showing up</span></div><span class="pr">By invite</span></li>
+  </ol>
+</div></section>
+
+<section class="band2" id="faq"><div class="wrap">
+  <h2 class="faqH">Questions artists ask</h2>
+  <details><summary>Can I put my song on Spotify, Apple Music and YouTube?</summary><p>Yes. Every lease covers streaming and YouTube up to the limits listed for that license. Need more? Upgrade any time.</p></details>
+  <details><summary>Will I get a YouTube copyright claim?</summary><p>Not from us. WERUDS Beats never registers lease beats with Content ID. If you ever get a claim on one of our beats, send it to MJ and he'll help clear it.</p></details>
+  <details><summary>Can someone buy my beat exclusive after I lease it?</summary><p>No. Lease beats are never sold exclusive. Exclusive beats are a separate set that were never leased.</p></details>
+  <details><summary>Are these beats made with AI?</summary><p>No. Every beat is made by MDOTS from scratch, and your license says so in writing.</p></details>
+  <details><summary>What's the tag?</summary><p>Free downloads have a short voice tag so they can't be released as-is. When you buy a license you get the clean, untagged file.</p></details>
+  <details><summary>Can you change a beat for me?</summary><p>Ask MJ. Small tweaks and custom beats are what a real producer is for.</p></details>
 </div></section>
 
 <style>
@@ -312,12 +407,30 @@ $('takes').onclick=e=>{const p=e.target.closest('[data-take]'),d=e.target.closes
   if(p)playTake(+p.dataset.take);if(d){stopTake();URL.revokeObjectURL(takes[+d.dataset.del].url);takes.splice(+d.dataset.del,1);renderTakes()}};
 
 /* ---------- crate ---------- */
-let filter='All';
+let filter='All',q='',tempo='',keyF='';
+const BOTW_ID='midtown',BOTW_PRICE=19.99;
+[...new Set(BEATS.map(b=>b.key))].forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=k;$('keySel').appendChild(o)});
+$('q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();renderList()});
+$('tempo').onchange=e=>{tempo=e.target.value;renderList()};
+$('keySel').onchange=e=>{keyF=e.target.value;renderList()};
+function nextSunday(){const d=new Date();const s=new Date(d.getFullYear(),d.getMonth(),d.getDate()+((7-d.getDay())%7),23,59,59);return s<d?new Date(s.getTime()+7*864e5):s}
+function renderBotw(){const b=BEATS.find(x=>x.id===BOTW_ID);
+  $('botw').innerHTML=`<div class="art" style="background:${art(b)}"></div><div><div class="k">Beat of the Week</div><h3>${esc(b.t)}</h3><div class="note">${b.bpm} BPM · ${esc(b.key)} · ${esc(b.mood)} · MP3 lease ${money(BOTW_PRICE)} <s>${money(LIC[0].p)}</s></div><div class="cd" id="cd"></div></div><div class="acts"><button class="btn" data-try="${b.id}">Sing on it</button><button class="btn pri" data-botw="1">Get it for ${money(BOTW_PRICE)}</button></div>`}
+function tick2(){const ms=nextSunday()-new Date(),d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60;const el=$('cd');if(el)el.textContent=`Price ends Sunday night: ${d}d ${h}h ${m}m left`}
+renderBotw();tick2();setInterval(tick2,30000);
+$('botw').onclick=e=>{const t=e.target.closest('[data-try]');if(t){stopTake();cur=BEATS.find(x=>x.id===t.dataset.try);stopBeat();$('booth').scrollIntoView({behavior:'smooth'})}
+  if(e.target.closest('[data-botw]')){cart.push({b:BEATS.find(x=>x.id===BOTW_ID),l:LIC[0]});renderCart();openCart()}};
+function fit(b){if(filter!=='All'&&b.mood!==filter&&!(filter==='Exclusive only'&&b.ex))return false;
+  if(q&&!(b.t+' '+b.mood+' '+b.key).toLowerCase().includes(q))return false;
+  if(tempo==='slow'&&b.bpm>=85)return false;if(tempo==='mid'&&(b.bpm<85||b.bpm>110))return false;if(tempo==='fast'&&b.bpm<=110)return false;
+  if(keyF&&b.key!==keyF)return false;return true}
 const moods=['All',...new Set(BEATS.map(b=>b.mood)),'Exclusive only'];
 function renderFilters(){$('filters').innerHTML=moods.map(m=>`<button class="chip${m===filter?' on':''}" data-f="${esc(m)}">${esc(m)}</button>`).join('')}
 $('filters').onclick=e=>{const b=e.target.closest('[data-f]');if(b){filter=b.dataset.f;renderFilters();renderList()}};
 function renderList(){
-  $('list').innerHTML=BEATS.filter(b=>filter==='All'||b.mood===filter||(filter==='Exclusive only'&&b.ex)).map(b=>{const isCur=b===cur&&playing;
+  const shown=BEATS.filter(fit);
+  if(!shown.length){$('list').innerHTML='<p class="empty">No beats match that yet. Try another tempo or key, or ask MJ for a custom beat.</p>';return}
+  $('list').innerHTML=shown.map(b=>{const isCur=b===cur&&playing;
     return `<div class="row${b===cur?' cur':''}"><button class="pb" data-play="${b.id}" aria-label="${isCur?'Pause':'Play'} ${esc(b.t)}"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">${isCur?PAUSE:PLAY}</svg></button>
     <div class="art" style="background:${art(b)}"></div>
     <div class="info"><div class="t">${esc(b.t)}</div><div class="tags"><span>${b.bpm} BPM</span><span>· ${esc(b.key)}</span><span>· ${esc(b.mood)}</span><span class="badge${b.ex?' ex':''}">${b.ex?'Exclusive only · never leased':'Lease'}</span><span class="badge hm">Human-made</span></div></div>
@@ -337,15 +450,34 @@ function openLic(b){licBeat=b;$('lsT').textContent=b.t;
   $('lsOpts').innerHTML=(b.ex?'<p class="note">Exclusive-only beat: never leased. Buying it takes it off the store.</p>':'<p class="note">Lease beat: it will never be sold exclusive to anyone.</p>')+opts.map((l,i)=>`<label class="opt"><input type="radio" name="lic" value="${l.id}"${i===Math.min(1,opts.length-1)?' checked':''}><span><b>${esc(l.n)}</b><br><span class="note">${esc(l.f.join(' · '))}</span></span><b style="white-space:nowrap">${money(l.p)}</b></label>`).join('');
   $('licSheet').classList.add('open')}
 $('lsAdd').onclick=()=>{const id=document.querySelector('input[name=lic]:checked').value;cart.push({b:licBeat,l:LIC.find(l=>l.id===id)});$('licSheet').classList.remove('open');renderCart();openCart()};
+let wavBump=false;
+const WAV=LIC.find(l=>l.id==='wav');
+function priceOf(c){let l=c.l;if(wavBump&&l.id==='mp3')l=WAV;if(l.id==='mp3'&&c.b.id===BOTW_ID)return BOTW_PRICE;return l.p}
 function renderCart(){$('cartN').textContent=cart.length;$('coMsg').textContent='';
-  $('cartList').innerHTML=cart.length?cart.map((c,i)=>`<div class="ci"><span><b>${esc(c.b.t)}</b><br><span class="note">${esc(c.l.n)}</span></span><span style="text-align:right"><b>${money(c.l.p)}</b><br><button class="note" data-rm="${i}" style="min-height:32px">Remove</button></span></div>`).join('')+
-   `<div class="ci"><b>Total</b><b>${money(cart.reduce((s,c)=>s+c.l.p,0))}</b></div>`:'<p class="note">Your cart is empty.</p>'}
+  if(!cart.length){$('cartList').innerHTML='<p class="note">Your cart is empty.</p>';return}
+  const leases=cart.map((c,i)=>({i,p:priceOf(c),ex:c.l.ex})).filter(x=>!x.ex).sort((a,b)=>a.p-b.p);
+  const free=new Set(leases.slice(0,Math.floor(leases.length/3)).map(x=>x.i));
+  let total=0;
+  const rows=cart.map((c,i)=>{const p=priceOf(c),f=free.has(i);if(!f)total+=p;const name=(wavBump&&c.l.id==='mp3')?WAV.n:c.l.n;
+    return `<div class="ci"><span><b>${esc(c.b.t)}</b><br><span class="note">${esc(name)}${c.b.id===BOTW_ID&&c.l.id==='mp3'&&!wavBump?' · Beat of the Week':''}</span></span><span style="text-align:right"><b>${f?'FREE':money(p)}</b>${f?`<br><s class="note">${money(p)}</s>`:''}<br><button class="note" data-rm="${i}" style="min-height:32px">Remove</button></span></div>`}).join('');
+  const nL=leases.length,hint=nL%3===2?'<p class="deal"><b>Add one more lease and it\'s free.</b></p>':'';
+  const hasMp3=cart.some(c=>c.l.id==='mp3');
+  const bump=hasMp3?`<label class="opt"><input type="checkbox" id="wavBump"${wavBump?' checked':''}><span><b>Upgrade MP3 leases to WAV</b><br><span class="note">Studio-quality WAV plus more streams. +${money(WAV.p-LIC[0].p)} each</span></span></label>`:'';
+  $('cartList').innerHTML=rows+hint+bump+`<div class="ci"><b>Total</b><b>${money(total)}</b></div>`}
 function openCart(){$('cartSheet').classList.add('open')}
 $('cartBtn').onclick=()=>{renderCart();openCart()};
 $('cartList').onclick=e=>{const r=e.target.closest('[data-rm]');if(r){cart.splice(+r.dataset.rm,1);renderCart()}};
+$('cartList').onchange=e=>{if(e.target.id==='wavBump'){wavBump=e.target.checked;renderCart()}};
 $('coBtn').onclick=()=>{$('coMsg').textContent=cart.length?'Checkout is a preview here. On the live site this goes to secure payment and the files are delivered by email.':'Add a beat first.'};
 document.querySelectorAll('.sheet').forEach(s=>s.addEventListener('click',e=>{if(e.target===s||e.target.closest('[data-close]'))s.classList.remove('open')}));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.sheet.open').forEach(s=>s.classList.remove('open'))});
+
+/* ---------- free beat form ---------- */
+$('freeForm').addEventListener('submit',e=>{e.preventDefault();const em=$('fEmail').value.trim(),ph=$('fPhone').value.trim(),m=$('freeMsg');
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){m.textContent='Add a valid email so we know where to send it.';return}
+  if(ph&&!$('fSms').checked){m.textContent='Tick the box if you want texts, or leave the phone blank.';return}
+  m.textContent='You\'re in. Sign-ups go live once the email tool is connected; nothing was sent or saved yet.';e.target.reset()});
+$('wave').innerHTML=Array.from({length:36},(_,i)=>`<i style="height:${Math.round(18+70*Math.abs(Math.sin(i*.55)*Math.cos(i*.21)))}%"></i>`).join('');
 
 /* ---------- lyric pad ---------- */
 try{$('lyr').value=localStorage.getItem('wb-lyrics')||''}catch(e){}
