@@ -210,7 +210,7 @@ textarea{width:100%;min-height:150px;resize:vertical;background:var(--bg);color:
 @media(max-width:640px){.row{grid-template-columns:44px minmax(0,1fr) auto;row-gap:10px}.row .art{display:none}.row .info{grid-column:2/4}.row .try{grid-column:2}.row .price{grid-column:3}.price small{display:none}}
 </style>
 <section id="crate"><div class="wrap">
-  <div class="head"><div><h2>The crate</h2><p class="note" style="margin:6px 0 0">All beats produced by MDOTS. These are sample beats and sample prices for the preview.</p></div>
+  <div class="head"><div><h2>The crate</h2><p class="note" style="margin:6px 0 0">All beats produced by MDOTS, made by hand. More beats dropping soon. Sample prices until checkout opens.</p></div>
   </div>
   <div class="botw" id="botw"></div>
   <div class="finder">
@@ -344,12 +344,8 @@ footer a{color:var(--mute)}
 {
 const PLAY='<path d="M7 4l13 8-13 8z"/>',PAUSE='<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>';
 const BEATS=[
- {id:'velvet',t:'Velvet Hour',bpm:84,key:'D minor',mood:'R&B',sw:.12,c:['#7c3aed','#d877f8'],k:'x......x..x.....',s:'....x.......x...',h:'x.x.x.x.x.x.x.xo',bp:'x.....x...5.....',bass:[38,46,43,45],ch:[[62,65,69,72],[58,62,65,69],[55,58,62,65],[57,61,64,67]]},
- {id:'midtown',t:'Midtown Glide',bpm:92,key:'F minor',mood:'Boom bap',sw:.18,c:['#c026d3','#7c3aed'],k:'x.....x...x..x..',s:'....x.......x...',h:'x.x.x.x.x.x.x.x.',bp:'x.....x.o.......',bass:[41,41,44,39],ch:[[65,68,72],[65,68,72],[68,72,75],[63,67,70]]},
- {id:'paisley',ex:1,t:'Paisley Drive',bpm:140,key:'C minor',mood:'Trap',sw:0,c:['#ab2b85','#ff4d6d'],k:'x.......x.x.....',s:'........x.......',h:'xxxxxxxxxxxxxxxx',bp:'x.......x.x.....',bass:[36,36,44,43],ch:[[60,63,67],[60,63,67],[56,60,63],[55,58,62]]},
- {id:'sunday',t:'Sunday Service',bpm:76,key:'E♭ major',mood:'Gospel soul',sw:.15,c:['#d877f8','#facc15'],k:'x.......x.x.....',s:'....x.......x...',h:'x.x.x.x.x.x.x.x.',bp:'x...x...5...x...',bass:[39,44,46,48],ch:[[63,67,70,74],[68,72,75,79],[70,74,77,80],[72,75,79,82]]},
- {id:'night',t:'Night Shift',bpm:100,key:'G minor',mood:'Funk',sw:.08,c:['#7c3aed','#22d3ee'],k:'x..x..x...x..x..',s:'....x..x....x...',h:'xxxoxxxoxxxoxxxo',bp:'x.xo..x.x.5.o...',bass:[43,43,46,41],ch:[[67,70,74],[67,70,74],[70,74,77],[65,69,72]]},
- {id:'skyline',ex:1,t:'Skyline Prayer',bpm:70,key:'A minor',mood:'R&B',sw:.1,c:['#4f46e5','#d877f8'],k:'x.........x.....',s:'....x.......x...',h:'x...x...x...x..o',bp:'x.......5.......',bass:[45,41,48,43],ch:[[69,72,76],[65,69,72],[64,67,72],[67,71,74]]}
+ {id:'calmly',src:'beats/calmly-preview.mp3',t:'Calmly',bpm:67,key:'C minor',mood:'Chill',c:['#4f46e5','#d877f8']},
+ {id:'didyousay',src:'beats/did-you-say-to-her-preview.mp3',t:'Did You Say To Her',bpm:100,key:'F♯ minor',mood:'R&B',c:['#c026d3','#7c3aed']}
 ];
 const LIC=[{id:'mp3',n:'MP3 lease',p:29.99,f:['Tagged-free MP3','Up to 10,000 streams','Credit: prod. MDOTS']},{id:'wav',n:'WAV lease',p:49.99,f:['MP3 + WAV','Up to 100,000 streams','1 music video'],best:1},{id:'stems',n:'Trackout lease',p:99.99,f:['MP3 + WAV + stems','Unlimited streams','Radio and live shows']},{id:'excl',n:'Exclusive',p:499,ex:1,f:['Never leased to anyone','Only you, forever','WAV + stems included']}];
 const $=id=>document.getElementById(id), esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -446,7 +442,7 @@ $('takes').onclick=e=>{const p=e.target.closest('[data-take]'),d=e.target.closes
 
 /* ---------- crate ---------- */
 let filter='All',q='',tempo='',keyF='';
-const BOTW_ID='midtown',BOTW_PRICE=19.99;
+const BOTW_ID='calmly',BOTW_PRICE=19.99;
 [...new Set(BEATS.map(b=>b.key))].forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=k;$('keySel').appendChild(o)});
 $('q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();renderList()});
 $('tempo').onchange=e=>{tempo=e.target.value;renderList()};
@@ -462,7 +458,7 @@ function fit(b){if(filter!=='All'&&b.mood!==filter&&!(filter==='Exclusive only'&
   if(q&&!(b.t+' '+b.mood+' '+b.key).toLowerCase().includes(q))return false;
   if(tempo==='slow'&&b.bpm>=85)return false;if(tempo==='mid'&&(b.bpm<85||b.bpm>110))return false;if(tempo==='fast'&&b.bpm<=110)return false;
   if(keyF&&b.key!==keyF)return false;return true}
-const moods=['All',...new Set(BEATS.map(b=>b.mood)),'Exclusive only'];
+const moods=['All',...new Set(BEATS.map(b=>b.mood)),...(BEATS.some(b=>b.ex)?['Exclusive only']:[])];
 function renderFilters(){$('filters').innerHTML=moods.map(m=>`<button class="chip${m===filter?' on':''}" data-f="${esc(m)}">${esc(m)}</button>`).join('')}
 $('filters').onclick=e=>{const b=e.target.closest('[data-f]');if(b){filter=b.dataset.f;renderFilters();renderList()}};
 function renderList(){
