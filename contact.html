@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customer Service · WERUDS Beats</title><meta name="description" content="Get help with an order, a download, a license, a custom beat or mixing. WERUDS Beats customer service.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#130b19">
+<link href="https://fonts.googleapis.com/css2?family=Rubik+Bubbles&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--line:#3a2547;--mute:#b9a6c2;--card:#1d1226;--pink:#d877f8;--mag:#c026d3}*{box-sizing:border-box}
+body{margin:0;background:#130b19 radial-gradient(at 15% 0%,rgba(216,119,248,.12),transparent 55%) fixed;color:#f3eaf5;font:17px/1.6 Outfit,system-ui,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:28px max(5vw,18px) 64px}
+a{color:var(--pink)}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:28px}
+.word{font-family:"Rubik Bubbles",sans-serif;font-size:22px;background:linear-gradient(90deg,var(--pink),var(--mag));-webkit-background-clip:text;background-clip:text;color:transparent;text-decoration:none}
+h1{font-size:clamp(32px,6vw,46px);line-height:1.05;margin:0 0 10px}h2{font-size:22px;margin:34px 0 10px}
+.lede{color:var(--mute);margin:0 0 6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card h3{margin:0 0 4px;font-size:17px}.card p{margin:0;color:var(--mute);font-size:15px}
+form{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:12px}
+label{display:grid;gap:5px;font-size:14px;color:var(--mute)}
+input,select,textarea{font:inherit;color:#f3eaf5;background:#130b19;border:1px solid var(--line);border-radius:10px;padding:11px 12px;width:100%}
+textarea{min-height:130px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:560px){.row{grid-template-columns:1fr}}
+button{font:600 17px Outfit,sans-serif;color:#fff;background:linear-gradient(90deg,var(--pink),var(--mag));border:0;border-radius:999px;padding:13px 22px;cursor:pointer;justify-self:start}
+.msg{font-size:15px;border-radius:10px;padding:10px 12px;display:none}.msg.ok{display:block;background:#173022;border:1px solid #2d6a45}.msg.err{display:block;background:#33151d;border:1px solid #7a2a3c}
+.info{color:var(--mute);font-size:15px}.info b{color:#f3eaf5}
+details{border-bottom:1px solid var(--line);padding:12px 0}summary{cursor:pointer;font-weight:600}details p{color:var(--mute);margin:8px 0 0}
+</style></head><body><div class="wrap">
+<div class="top"><a class="word" href="./">WERUDS BEATS</a><a href="./">Back to beats</a></div>
+
+<h1>Customer service</h1>
+<p class="lede">A real person answers every message, usually within 1 business day.</p>
+
+<div class="grid">
+  <div class="card"><h3>Download problems</h3><p>Didn't get your files, or a link expired? Send your order number and we'll resend them the same day.</p></div>
+  <div class="card"><h3>License questions</h3><p>What you can do with your beat, credits and streaming limits: see the <a href="license.html">license terms</a> or ask us.</p></div>
+  <div class="card"><h3>Refunds and billing</h3><p>Wrong file, broken file or a double charge? We make it right. See the <a href="refunds.html">refund policy</a>.</p></div>
+  <div class="card"><h3>Custom beats and mixing</h3><p>Want a beat made for you, or your song mixed? <a href="./#custom">Start a request</a> or write us below.</p></div>
+  <div class="card"><h3>Report a stolen beat</h3><p>See one of our beats used or sold without a license? Send the link and we'll handle it.</p></div>
+</div>
+
+<h2>Send us a message</h2>
+<form id="contact" novalidate>
+  <div class="row">
+    <label>Your name<input name="name" autocomplete="name" required></label>
+    <label>Email<input name="email" type="email" autocomplete="email" required></label>
+  </div>
+  <div class="row">
+    <label>What's it about?
+      <select name="topic" required>
+        <option value="">Choose one</option>
+        <option>Order or download problem</option>
+        <option>License question</option>
+        <option>Refund or billing</option>
+        <option>Custom beat</option>
+        <option>Mixing or a finished song</option>
+        <option>Report a stolen beat</option>
+        <option>Something else</option>
+      </select></label>
+    <label>Order number (if you have one)<input name="order" placeholder="From your receipt email"></label>
+  </div>
+  <label>Message<textarea name="message" required></textarea></label>
+  <button type="submit">Send message</button>
+  <div id="msg" class="msg" role="status"></div>
+</form>
+
+<h2>Other ways to reach us</h2>
+<p class="info">Email: <a id="mail" href="mailto:widenout@blueprintpalace.com">widenout@blueprintpalace.com</a><br>
+Hours: Monday to Friday, 9 am to 5 pm Central. Messages sent on weekends are answered Monday.<br>
+<b>WERUDS Beats</b> is run by Blueprint Palace LLC, Milwaukee, Wisconsin.</p>
+
+<h2>Quick answers</h2>
+<details><summary>Where are my files?</summary><p>Right after you pay, your download links appear on screen and in your receipt email. Check spam or promotions if you don't see it. Links expire for security; if one has, message us and we'll send fresh ones.</p></details>
+<details><summary>Can I upgrade my license later?</summary><p>Yes. Message us with your order number and the upgrade you want, and you only pay the difference.</p></details>
+<details><summary>Will my song get taken down if someone buys the beat exclusive?</summary><p>No. Songs released under a lease stay up. That's our No-Surprises promise; see the <a href="license.html">license terms</a>.</p></details>
+<details><summary>Do you make beats with AI?</summary><p>No. Every beat is made by hand by MDOTS.</p></details>
+</div>
+<script>
+/* Messages go to the support inbox. When the store server is live, set ENDPOINT
+   and the form posts there instead of opening the visitor's email app. */
+const ENDPOINT = "";
+const SUPPORT = "widenout@blueprintpalace.com";
+const f = document.getElementById("contact"), m = document.getElementById("msg");
+function show(cls, t){ m.className = "msg " + cls; m.textContent = t; }
+f.addEventListener("submit", async e => {
+  e.preventDefault();
+  const d = Object.fromEntries(new FormData(f));
+  if (!d.name || !d.email || !d.topic || !d.message || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)) {
+    show("err", "Please fill in your name, a valid email, a topic and your message."); return;
+  }
+  if (ENDPOINT) {
+    try {
+      const r = await fetch(ENDPOINT, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(d)});
+      if (!r.ok) throw 0;
+      f.reset(); show("ok", "Got it. We'll reply to " + d.email + ", usually within 1 business day.");
+    } catch { show("err", "That didn't send. Please email " + SUPPORT + " instead."); }
+    return;
+  }
+  const subject = "[" + d.topic + "]" + (d.order ? " Order " + d.order : "");
+  const body = d.message + "\n\n" + d.name + "\n" + d.email + (d.order ? "\nOrder: " + d.order : "");
+  location.href = "mailto:" + SUPPORT + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+  show("ok", "Your email app should open with your message filled in. Just tap send.");
+});
+</script>
+</body></html>
