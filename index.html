@@ -336,6 +336,7 @@ footer a{color:var(--mute)}
 
 <div class="sheet" id="cartSheet" role="dialog" aria-modal="true" aria-labelledby="csT"><div class="card">
   <h3 id="csT" style="font-size:22px">Your cart</h3><div id="cartList"></div>
+  <label class="opt" id="coAgreeRow"><input type="checkbox" id="coAgree"><span class="note">I agree to the <a href="license.html" target="_blank">license terms</a> and <a href="refunds.html" target="_blank">refund policy</a>.</span></label>
   <p class="note" id="coMsg"></p>
   <div style="display:flex;gap:10px;margin-top:12px"><button class="btn" data-close>Keep browsing</button><button class="btn pri" id="coBtn" style="flex:1">Checkout</button></div>
 </div></div>
@@ -487,7 +488,7 @@ $('lsAdd').onclick=()=>{const id=document.querySelector('input[name=lic]:checked
 let wavBump=false;
 const WAV=LIC.find(l=>l.id==='wav');
 function priceOf(c){let l=c.l;if(wavBump&&l.id==='mp3')l=WAV;if(l.id==='mp3'&&c.b.id===BOTW_ID)return BOTW_PRICE;return l.p}
-function renderCart(){$('cartN').textContent=cart.length;$('coMsg').textContent='';
+function renderCart(){coKey=null;$('cartN').textContent=cart.length;$('coMsg').textContent='';
   if(!cart.length){$('cartList').innerHTML='<p class="note">Your cart is empty.</p>';return}
   const leases=cart.map((c,i)=>({i,p:priceOf(c),ex:c.l.ex})).filter(x=>!x.ex).sort((a,b)=>a.p-b.p);
   const free=new Set(leases.slice(0,Math.floor(leases.length/3)).map(x=>x.i));
@@ -502,7 +503,20 @@ function openCart(){$('cartSheet').classList.add('open')}
 $('cartBtn').onclick=()=>{renderCart();openCart()};
 $('cartList').onclick=e=>{const r=e.target.closest('[data-rm]');if(r){cart.splice(+r.dataset.rm,1);renderCart()}};
 $('cartList').onchange=e=>{if(e.target.id==='wavBump'){wavBump=e.target.checked;renderCart()}};
-$('coBtn').onclick=()=>{$('coMsg').textContent=cart.length?'Checkout is a preview here. On the live site this goes to secure payment and the files are delivered by email.':'Add a beat first.'};
+/* Checkout: the store server checks every price with Stripe and sends the buyer to Stripe's secure page.
+   STORE_API stays empty until the server is live; until then the button explains that checkout is opening soon. */
+const STORE_API='';
+let coKey=null;
+$('coBtn').onclick=()=>{const m=$('coMsg');
+  if(!cart.length){m.textContent='Add a beat first.';return}
+  if(!$('coAgree').checked){m.textContent='Please tick the box to agree to the license terms first.';return}
+  if(!STORE_API){m.textContent='Checkout opens soon. Want the first drop? Grab the free beat below and we\'ll tell you the day it opens.';return}
+  coKey=coKey||(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(36).slice(2,12));
+  const f=document.createElement('form');f.method='POST';f.action=STORE_API+'/api/checkout';
+  const add=(n,v)=>{const i=document.createElement('input');i.type='hidden';i.name=n;i.value=v;f.appendChild(i)};
+  add('cart',JSON.stringify(cart.map(c=>({beat:c.b.id,tier:c.l.id}))));add('wav',wavBump?'1':'0');add('key',coKey);
+  document.body.appendChild(f);$('coBtn').disabled=true;m.textContent='Opening secure checkout...';f.submit();
+  setTimeout(()=>{$('coBtn').disabled=false},8000)};
 document.querySelectorAll('.sheet').forEach(s=>s.addEventListener('click',e=>{if(e.target===s||e.target.closest('[data-close]'))s.classList.remove('open')}));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.sheet.open').forEach(s=>s.classList.remove('open'))});
 
