@@ -536,7 +536,11 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelect
 document.addEventListener('click',e=>{const c=e.target.closest('[data-custom]');if(c){e.preventDefault();document.querySelectorAll('.sheet.open').forEach(x=>x.classList.remove('open'));if(c.dataset.custom)$('cSvc').value=c.dataset.custom;$('customSheet').classList.add('open');$('cName').focus()}});
 $('customForm').addEventListener('submit',e=>{e.preventDefault();const m=$('cuMsg');
   if(!$('cName').value.trim()||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($('cEmail').value.trim())){m.textContent='Add your name and a valid email so MJ can reply.';return}
-  m.textContent='Got it. Requests go to MJ once the email tool is connected; nothing was sent yet.';e.target.reset()});
+  /* Until the email tool is connected, the request opens in the visitor's own email app, addressed to customer service (same as the Help page). */
+  const SUPPORT='widenout@blueprintpalace.com',v=id=>$(id).value.trim();
+  const body='Service: '+v('cSvc')+'\nSounds like: '+(v('cRef')||'-')+'\nFor: '+v('cUse')+'\n\n'+(v('cMsg')||'(no details yet)')+'\n\n'+v('cName')+'\n'+v('cEmail');
+  location.href='mailto:'+SUPPORT+'?subject='+encodeURIComponent('[Work with MJ] '+v('cSvc')+' - '+v('cName'))+'&body='+encodeURIComponent(body);
+  m.textContent='Your email app should open with your request filled in. Just tap send. If it doesn\'t open, email '+SUPPORT+'.'});
 if(location.hash==='#custom')$('customSheet').classList.add('open');
 
 /* ---------- free beat form ---------- */
