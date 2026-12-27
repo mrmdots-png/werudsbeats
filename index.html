@@ -547,7 +547,11 @@ if(location.hash==='#custom')$('customSheet').classList.add('open');
 $('freeForm').addEventListener('submit',e=>{e.preventDefault();const em=$('fEmail').value.trim(),ph=$('fPhone').value.trim(),m=$('freeMsg');
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){m.textContent='Add a valid email so we know where to send it.';return}
   if(ph&&!$('fSms').checked){m.textContent='Tick the box if you want texts, or leave the phone blank.';return}
-  m.textContent='You\'re in. Sign-ups go live once the email tool is connected; nothing was sent or saved yet.';e.target.reset()});
+  /* Until the email tool is connected, the sign-up opens in the visitor's own email app, addressed to customer service (same as the Work with MJ form). */
+  const SUPPORT='widenout@blueprintpalace.com';
+  const body='Please send my free tagged beat to: '+em+'\n'+(ph?'Text me new drops at: '+ph+' (I agree to up to 2 texts a month and can reply STOP anytime)\n':'')+'\nThe beat I want (Calmly or Did You Say To Her): ';
+  location.href='mailto:'+SUPPORT+'?subject='+encodeURIComponent('[Free beat] '+em)+'&body='+encodeURIComponent(body);
+  m.textContent='Your email app should open with your request filled in. Add the beat you want and tap send. If it doesn\'t open, email '+SUPPORT+'.'});
 $('wave').innerHTML=Array.from({length:36},(_,i)=>`<i style="height:${Math.round(18+70*Math.abs(Math.sin(i*.55)*Math.cos(i*.21)))}%"></i>`).join('');
 
 /* ---------- lyric pad ---------- */
